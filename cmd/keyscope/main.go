@@ -1,0 +1,31 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+
+	"github.com/0xkeyhyg/keyscope/internal/adapter"
+)
+
+func main() {
+	chain := flag.String("chain", "", "chain: evm|solana|cosmos|flow")
+	account := flag.String("account", "", "account address to audit")
+	flag.Parse()
+
+	if *chain == "" || *account == "" {
+		fmt.Fprintln(os.Stderr, "usage: keyscope -chain <chain> -account <address>")
+		os.Exit(2)
+	}
+	a, ok := adapter.Registry[*chain]
+	if !ok {
+		fmt.Fprintf(os.Stderr, "unknown chain %q\n", *chain)
+		os.Exit(2)
+	}
+	mods, err := a.Modules(*account)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Println("modules:", len(mods))
+}
