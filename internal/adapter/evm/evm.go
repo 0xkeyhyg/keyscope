@@ -32,3 +32,21 @@ func (EVM) Modules(account string) ([]adapter.Module, error) {
 func Owners(safe string) ([]string, error) {
 	return callGetOwners(safe)
 }
+
+// Sum adds the weights of all live keys in a module. Revoked keys are skipped.
+func Sum(m adapter.Module) int {
+	total := 0
+	revoked := map[string]bool{}
+	for _, r := range m.Revoked {
+		revoked[r] = true
+	}
+	for i, k := range m.Keys {
+		if revoked[k] {
+			continue
+		}
+		if i < len(m.Weights) {
+			total += m.Weights[i]
+		}
+	}
+	return total
+}
