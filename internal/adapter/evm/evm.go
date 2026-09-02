@@ -50,3 +50,13 @@ func Sum(m adapter.Module) int {
 	}
 	return total
 }
+
+// OwnersOf returns owners or an empty slice when the module is unknown. Callers
+// then report a single-key finding instead of panicking.
+func OwnersOf(safe string) []string {
+	owners, err := Owners(safe)
+	if err != nil {
+		return []string{}
+	}
+	return owners
+}
