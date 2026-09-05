@@ -1,0 +1,49 @@
+package flow
+
+import (
+	"encoding/json"
+
+	"github.com/0xkeyhyg/keyscope/internal/adapter"
+)
+
+type Flow struct{}
+
+func (Flow) Name() string { return "flow" }
+
+func init() { adapter.Register(Flow{}) }
+
+type account struct {
+	Keys []struct {
+		Index     int    `json:"index"`
+		PublicKey string `json:"public_key"`
+		Weight    int    `json:"weight"`
+		Revoked   bool   `json:"revoked"`
+	} `json:"keys"`
+	Contracts map[string]string `json:"contracts"`
+}
+
+func (Flow) Modules(accountAddr string) ([]adapter.Module, error) {
+	raw, err := FetchAccount(accountAddr)
+	if err != nil {
+		return nil, err
+	}
+	var acct account
+	if err := json.Unmarshal(raw, &acct); err != nil {
+		return nil, err
+	}
+	return Parse(acct), nil
+}
+
+// Parse turns an account key list into modules grouped by weight.
+func Parse(acct account) []adapter.Module {
+	m := adapter.Module{Name: "flow-account"}
+	for _, k := range acct.Keys {
+		if k.Revoked {
+			m.Revoked = append(m.Revoked, k.PublicKey)
+			continue
+		}
+		m.Keys = append(m.Keys, k.PublicKey)
+		m.Weights = append(m.Weights, k.Weight)
+	}
+	return []adapter.Module{m}
+}
