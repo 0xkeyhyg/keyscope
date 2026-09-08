@@ -29,3 +29,6 @@ func main() {
 	}
 	fmt.Println("modules:", len(mods))
 }
+
+var noReport *bool
+func init() { noReport = flag.Bool("no-report", false, "print findings only, skip the weight table") }
