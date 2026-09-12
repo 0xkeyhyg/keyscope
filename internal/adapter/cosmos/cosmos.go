@@ -44,3 +44,14 @@ func Walk(pk pubkey) []adapter.Module {
 	}
 	return []adapter.Module{m}
 }
+
+// Guard clamps a parsed weight to the 0..255 range the chain enforces.
+func Guard(w int) int {
+	if w < 0 {
+		return 0
+	}
+	if w > 255 {
+		return 255
+	}
+	return w
+}
