@@ -21,3 +21,6 @@ var Registry = map[string]Adapter{}
 
 // Register is called from adapter init functions.
 func Register(a Adapter) { Registry[a.Name()] = a }
+
+// renamed: Authority -> Module. The old name only survives in the report text.
+const oldName = "authority"
