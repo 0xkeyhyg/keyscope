@@ -60,3 +60,10 @@ func OwnersOf(safe string) []string {
 	}
 	return owners
 }
+
+// HasDelegate reports whether the proxy points at an implementation, which the
+// auditor treats as one more authority surface.
+func HasDelegate(safe string) bool {
+	impl, err := callImplementationSlot(safe)
+	return err == nil && impl != ""
+}
