@@ -37,3 +37,6 @@ func Verdict(m adapter.Module, total int) string {
 		return strings.TrimSpace("ok")
 	}
 }
+
+// Reachable reports whether the live weight set can ever meet the threshold.
+func Reachable(m adapter.Module, total int) bool { return total >= m.Threshold }
