@@ -63,3 +63,12 @@ var Endpoint = "https://rest-mainnet.onflow.org"
 func (Flow) fetch(addr string) ([]byte, error) {
 	return httpGetJSON(Endpoint + "/v1/accounts/" + addr + "?expand=keys")
 }
+
+// Index maps the key index to its weight so revoked entries keep their slot.
+func Index(acct account) map[int]int {
+	out := map[int]int{}
+	for _, k := range acct.Keys {
+		out[k.Index] = k.Weight
+	}
+	return out
+}
