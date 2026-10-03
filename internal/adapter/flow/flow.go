@@ -72,3 +72,14 @@ func Index(acct account) map[int]int {
 	}
 	return out
 }
+
+// WeightSum adds live key weights, skipping revoked entries.
+func WeightSum(acct account) int {
+	sum := 0
+	for _, k := range acct.Keys {
+		if !k.Revoked {
+			sum += k.Weight
+		}
+	}
+	return sum
+}
