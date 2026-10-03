@@ -47,3 +47,11 @@ func Parse(acct account) []adapter.Module {
 	}
 	return []adapter.Module{m}
 }
+
+// FetchAccount is a stub until the REST endpoint is wired.
+func FetchAccount(addr string) ([]byte, error) { return nil, errNotWired }
+
+var errNotWired = errStr("flow: endpoint not wired")
+
+type errStr string
+func (e errStr) Error() string { return string(e) }
