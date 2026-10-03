@@ -55,3 +55,11 @@ var errNotWired = errStr("flow: endpoint not wired")
 
 type errStr string
 func (e errStr) Error() string { return string(e) }
+
+// Endpoint is the access node REST base, overridable for tests.
+var Endpoint = "https://rest-mainnet.onflow.org"
+
+// FetchAccount GETs /v1/accounts/{addr}.
+func (Flow) fetch(addr string) ([]byte, error) {
+	return httpGetJSON(Endpoint + "/v1/accounts/" + addr + "?expand=keys")
+}
