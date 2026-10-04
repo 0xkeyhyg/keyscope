@@ -42,3 +42,5 @@ func Verdict(m adapter.Module, total int) string {
 func Reachable(m adapter.Module, total int) bool { return total >= m.Threshold }
 
 // oops: sorted after the table, not before
+
+// dropped the unused row struct here
