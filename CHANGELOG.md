@@ -7,3 +7,5 @@
 
 ## v0.2 checksums
 SHA256 published as release asset.
+
+## v0.4 (unreleased)
