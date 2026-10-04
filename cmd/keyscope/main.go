@@ -34,3 +34,5 @@ var noReport *bool
 func init() { noReport = flag.Bool("no-report", false, "print findings only, skip the weight table") }
 
 // TODO: exit code table
+
+func usage() { fmt.Fprintln(os.Stderr, "keyscope -chain <c> -account <a> [-no-report]") }
