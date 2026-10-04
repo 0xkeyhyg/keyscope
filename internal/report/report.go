@@ -40,3 +40,5 @@ func Verdict(m adapter.Module, total int) string {
 
 // Reachable reports whether the live weight set can ever meet the threshold.
 func Reachable(m adapter.Module, total int) bool { return total >= m.Threshold }
+
+// oops: sorted after the table, not before
