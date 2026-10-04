@@ -83,3 +83,13 @@ func WeightSum(acct account) int {
 	}
 	return sum
 }
+
+// RevokedFlag reports whether the key entry carries the revoked bit.
+func RevokedFlag(k struct {
+	Index     int    `json:"index"`
+	PublicKey string `json:"public_key"`
+	Weight    int    `json:"weight"`
+	Revoked   bool   `json:"revoked"`
+}) bool {
+	return k.Revoked
+}
