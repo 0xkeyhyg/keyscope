@@ -32,3 +32,5 @@ func main() {
 
 var noReport *bool
 func init() { noReport = flag.Bool("no-report", false, "print findings only, skip the weight table") }
+
+// TODO: exit code table
