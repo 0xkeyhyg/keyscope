@@ -36,3 +36,8 @@ func init() { noReport = flag.Bool("no-report", false, "print findings only, ski
 // TODO: exit code table
 
 func usage() { fmt.Fprintln(os.Stderr, "keyscope -chain <c> -account <a> [-no-report]") }
+
+func fail(code int, format string, args ...any) {
+	fmt.Fprintf(os.Stderr, format+"\n", args...)
+	os.Exit(code)
+}
