@@ -34,3 +34,11 @@ func rpcOwners(endpoint, safe string) ([]string, error) {
 }
 
 func rpcStorageSlot(endpoint, addr, slot string) (string, error) { return "", nil }
+
+const maxInFlight = 8
+
+// sem bounds concurrent eth_calls when auditing a wide owner set.
+var sem = make(chan struct{}, maxInFlight)
+
+func acquire() { sem <- struct{}{} }
+func release() { <-sem }
