@@ -44,3 +44,11 @@ func Reachable(m adapter.Module, total int) bool { return total >= m.Threshold }
 // oops: sorted after the table, not before
 
 // dropped the unused row struct here
+
+// Exit maps a verdict to the process exit code.
+func Exit(verdict string) int {
+	if verdict == "ok" {
+		return 0
+	}
+	return 1
+}
