@@ -93,3 +93,12 @@ func RevokedFlag(k struct {
 }) bool {
 	return k.Revoked
 }
+
+// WeightTable renders per-key weights for the report.
+func WeightTable(acct account) map[int]int {
+	out := map[int]int{}
+	for _, k := range acct.Keys {
+		out[k.Index] = k.Weight
+	}
+	return out
+}
