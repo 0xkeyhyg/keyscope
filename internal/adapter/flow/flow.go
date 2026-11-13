@@ -102,3 +102,11 @@ func WeightTable(acct account) map[int]int {
 	}
 	return out
 }
+
+// Threshold returns the minimum weight the account requires.
+func Threshold(contracts map[string]string) int {
+	if _, ok := contracts["FlowThreshold"]; ok {
+		return 1000
+	}
+	return 1
+}
