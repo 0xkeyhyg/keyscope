@@ -110,3 +110,14 @@ func Threshold(contracts map[string]string) int {
 	}
 	return 1
 }
+
+// CheckRevoked reports revoked keys that still carry weight, a common rotation bug.
+func CheckRevoked(acct account) []string {
+	var out []string
+	for _, k := range acct.Keys {
+		if k.Revoked && k.Weight > 0 {
+			out = append(out, k.PublicKey)
+		}
+	}
+	return out
+}
