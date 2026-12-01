@@ -11,3 +11,5 @@ SHA256 published as release asset.
 ## v0.4 (unreleased)
 
 SHA256 v0.4 published as release asset.
+- flow adapter (keys, weights, revoked set)
+- v0.4 checksums
